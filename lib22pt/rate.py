@@ -484,16 +484,16 @@ class MultiRate:
         dfs = []
         for j, rate in enumerate(self.rates):
             df = pd.DataFrame(rate.time, columns=["tt"])
+            scale = 1
             if self.normalized:
-                df["norm"] = 1/self.norms[j]
+                norm = 1/self.norms[j]
+                df["norm"] = norm
                 if normalize:
-                    norm = 1/self.norms[j]
-                else:
-                    norm = 1
+                    scale = norm
 
             for k, name in enumerate(rate.ionname):
-                df[name] = rate.data_mean[k]*norm
-                df[name+"_err"] = rate.data_std[k]*norm
+                df[name] = rate.data_mean[k]*scale
+                df[name+"_err"] = rate.data_std[k]*scale
             df["rate"] = rate.fname
             dfs.append(df)
 
